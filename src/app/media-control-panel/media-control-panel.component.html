@@ -1,0 +1,88 @@
+<div class="media-panel-container">
+    <div class="media-panel">
+        <!-- Header -->
+        <div class="panel-header">
+            <h1>🎵 Media Control Panel</h1>
+            <p class="subtitle">Arquitectura Reactiva con Signals</p>
+        </div>
+
+        <!-- Información de la canción -->
+        <div class="song-info">
+            <div class="album-art">🎸</div>
+            <div class="song-details">
+                <h2>Rock Anthem</h2>
+                <p>The Signal Masters</p>
+            </div>
+        </div>
+
+        <!-- Barra de progreso -->
+        <div class="progress-section">
+            <span class="time-display">{{ displayTime() }}</span>
+            <input type="range" class="progress-bar" [value]="tiempoActual()" [max]="duracionTotal()"
+                (input)="ajustarTiempo($event)" />
+            <span class="time-display">{{ displayDuration() }}</span>
+        </div>
+
+
+
+        <!-- Controles principales -->
+        <div class="main-controls">
+            <button class="control-btn secondary" (click)="reiniciar()" title="Reiniciar">
+                ⏮️
+            </button>
+
+            <button class="control-btn primary play-btn" (click)="togglePlayPause()"
+                title="{{ isPlaying() ? 'Pausar' : 'Reproducir' }}">
+                {{ playPauseIcon() }}
+            </button>
+
+            <button class="control-btn secondary" disabled title="Siguiente">
+                ⏭️
+            </button>
+        </div>
+
+        <!-- Control de volumen -->
+        <div class="volume-section">
+            <button class="volume-icon-btn" (click)="toggleMute()" title="{{ isMuted() ? 'Desmutear' : 'Mutear' }}">
+                {{ volumenIcon() }}
+            </button>
+
+            <div class="volume-controls">
+                <button class="volume-adjust-btn" (click)="bajarVolumen()" title="Bajar volumen">
+                    −
+                </button>
+
+                <input type="range" class="volume-slider" [value]="volumen()" min="0" max="100"
+                    (input)="ajustarVolumen($event)" />
+
+                <button class="volume-adjust-btn" (click)="subirVolumen()" title="Subir volumen">
+                    +
+                </button>
+            </div>
+
+            <span class="volume-value">{{ volumen() }}%</span>
+        </div>
+
+        <!-- Indicadores de estado -->
+        <div class="status-indicators">
+            <div class="status-item">
+                <span class="status-label">ESTADO:</span>
+                <span [class]="'status-badge ' + (isPlaying() ? 'playing' : 'paused')">
+                    {{ isPlaying() ? '▶ Reproduciendo' : '⏸ Pausado' }}
+                </span>
+            </div>
+
+            <div class="status-item">
+                <span class="status-label">VOLUMEN:</span>
+                <span [class]="'status-badge ' + (isMuted() ? 'muted' : 'volume-status')">
+                    {{ isMuted() ? 'Muteado' : volumen() + '%' }}
+                </span>
+            </div>
+        </div>
+
+        <!-- Footer informativo -->
+        <div class="panel-footer">
+            <small>⚡ Powered by Angular Signals</small>
+        </div>
+    </div>
+</div>

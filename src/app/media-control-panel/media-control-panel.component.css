@@ -1,0 +1,438 @@
+/* ============================================
+   PALETA DE COLORES MODERNOS (SÓLIDOS)
+   ============================================ */
+:root {
+    --color-primary: #3b82f6;
+    /* Azul brillante */
+    --color-primary-dark: #2563eb;
+    --color-secondary: #8b5cf6;
+    /* Púrpura */
+    --color-success: #10b981;
+    --color-danger: #ef4444;
+    --color-warning: #f59e0b;
+    --color-text: #1e293b;
+    --color-muted: #64748b;
+}
+
+/* ============================================
+   CONTENEDOR PRINCIPAL - SIN DEGRADADO
+   ============================================ */
+.media-panel-container {
+    min-height: 100vh;
+    background-color: #0f172a;
+    /* Azul oscuro sólido */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.media-panel {
+    background-color: #ffffff;
+    border-radius: 24px;
+    padding: 2.5rem;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.panel-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.panel-header h1 {
+    color: var(--color-text);
+    font-size: 2rem;
+    margin: 0 0 0.5rem 0;
+    font-weight: 700;
+}
+
+.subtitle {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* ============================================
+   INFORMACIÓN DE LA CANCIÓN
+   ============================================ */
+.song-info {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background-color: #f8fafc;
+    border-radius: 16px;
+}
+
+.album-art {
+    width: 80px;
+    height: 80px;
+    background-color: var(--color-primary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    flex-shrink: 0;
+}
+
+.song-details h2 {
+    color: var(--color-text);
+    margin: 0 0 0.5rem 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.song-details p {
+    color: var(--color-muted);
+    margin: 0;
+    font-size: 1rem;
+}
+
+/* ============================================
+   BARRA DE PROGRESO
+   ============================================ */
+.progress-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.time-display {
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    min-width: 45px;
+    font-family: 'Courier New', monospace;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 10px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: #d1d5db;
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+    border: 2px solid #9ca3af;
+}
+
+.progress-bar::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.progress-bar::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Barra visual adicional */
+.visual-progress {
+    height: 8px;
+    background-color: #d1d5db;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    border: 2px solid #9ca3af;
+}
+
+.visual-progress-fill {
+    height: 100%;
+    background-color: var(--color-success);
+    transition: width 0.3s ease;
+}
+
+/* ============================================
+   CONTROLES PRINCIPALES
+   ============================================ */
+.main-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.control-btn {
+    border: none;
+    background-color: #e5e7eb;
+    color: var(--color-text);
+    font-size: 1.8rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.control-btn:hover:not(:disabled) {
+    transform: scale(1.1);
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.control-btn:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.control-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.control-btn.primary {
+    background-color: var(--color-primary);
+    color: white;
+    width: 80px;
+    height: 80px;
+    font-size: 2.2rem;
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+.control-btn.primary:hover {
+    background-color: var(--color-primary-dark);
+}
+
+.control-btn.secondary {
+    background-color: white;
+    border: 3px solid #d1d5db;
+}
+
+/* ============================================
+   CONTROL DE VOLUMEN
+   ============================================ */
+.volume-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background-color: #f8fafc;
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+}
+
+.volume-icon-btn {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: transform 0.2s ease;
+    border-radius: 8px;
+}
+
+.volume-icon-btn:hover {
+    transform: scale(1.2);
+    background-color: #e2e8f0;
+}
+
+.volume-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex: 1;
+}
+
+.volume-adjust-btn {
+    background-color: #e5e7eb;
+    border: 2px solid #9ca3af;
+    color: var(--color-text);
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.volume-adjust-btn:hover {
+    background-color: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}
+
+.volume-slider {
+    flex: 1;
+    height: 10px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: #d1d5db;
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+    border: 2px solid #9ca3af;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--color-secondary);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.volume-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: var(--color-secondary);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.volume-value {
+    color: var(--color-text);
+    font-size: 1rem;
+    font-weight: 700;
+    min-width: 45px;
+    text-align: right;
+    font-family: 'Courier New', monospace;
+}
+
+/* ============================================
+   INDICADORES DE ESTADO - CORREGIDO
+   ============================================ */
+.status-indicators {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.status-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    background-color: #f8fafc;
+    border-radius: 12px;
+    border: 2px solid #e2e8f0;
+}
+
+.status-label {
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+}
+
+.status-badge {
+    color: white !important;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    text-align: center;
+    background-color: #64748b;
+    /* Color gris por defecto */
+}
+
+.status-badge.playing {
+    background-color: #10b981 !important;
+}
+
+.status-badge.paused {
+    background-color: #f59e0b !important;
+}
+
+.status-badge.volume-status {
+    background-color: #8b5cf6 !important;
+}
+
+.status-badge.muted {
+    background-color: #ef4444 !important;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.panel-footer {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 2px solid #e2e8f0;
+}
+
+.panel-footer small {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 640px) {
+    .media-panel {
+        padding: 1.5rem;
+    }
+
+    .panel-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .song-info {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .album-art {
+        width: 100px;
+        height: 100px;
+    }
+
+    .main-controls {
+        gap: 1rem;
+    }
+
+    .control-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+
+    .control-btn.primary {
+        width: 70px;
+        height: 70px;
+        font-size: 2rem;
+    }
+
+    .status-indicators {
+        flex-direction: column;
+    }
+}
